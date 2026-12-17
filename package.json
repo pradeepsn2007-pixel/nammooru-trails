@@ -1,0 +1,19 @@
+{
+  "name": "nammooru-trails",
+  "version": "1.0.0",
+  "description": "Local tourism platform: homestays, guides and cultural experiences with booking (Express + SQLite/Turso)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nammooru Trails – Local stays, guides & culture in Karnataka</title>
+<meta name="description" content="Book homestays, local guides and cultural experiences run by local people in Karnataka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#top">Nammooru Trails</a>
+  <nav aria-label="Main">
+    <a href="#explore">Explore</a>
+    <a href="#places">Destinations</a>
+    <a href="#bookings">My bookings <span id="bookCount" class="badge" hidden>0</span></a>
+    <a href="#list">List your business</a>
+    <span id="authArea" class="auth-area"></span>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Stay with locals.<br>Learn from them.<br>Book direct.</h1>
+      <p>Homestays, licensed guides and cultural experiences run by people who live in the place. Your money stays in the village.</p>
+      <form id="heroSearch" class="hero-search" role="search">
+        <label class="sr-only" for="heroRegion">Destination</label>
+        <select id="heroRegion"><option value="">Anywhere in Karnataka</option></select>
+        <label class="sr-only" for="heroType">What are you looking for?</label>
+        <select id="heroType">
+          <option value="">Stays, guides &amp; experiences</option>
+          <option value="homestay">Homestays</option>
+          <option value="guide">Guides</option>
+          <option value="experience">Cultural experiences</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+      </form>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="stamp s1">Coorg</div><div class="stamp s2">Hampi</div>
+      <div class="stamp s3">Mysuru</div><div class="stamp s4">Gokarna</div><div class="stamp s5">Chikmagalur</div>
+    </div>
+  </section>
+
+  <section id="explore" class="section">
+    <h2>Find your trip</h2>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Type">
+        <button class="chip active" data-type="">All</button>
+        <button class="chip" data-type="homestay">Homestays</button>
+        <button class="chip" data-type="guide">Guides</button>
+        <button class="chip" data-type="experience">Experiences</button>
+      </div>
+      <input id="q" type="search" placeholder="Search name, tag or place" aria-label="Search listings">
+      <select id="region" aria-label="Region"><option value="">All regions</option></select>
+      <select id="sort" aria-label="Sort by">
+        <option value="rating">Top rated</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <p id="resultCount" class="muted" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="places" class="section alt">
+    <h2>Destinations</h2>
+    <div id="placeGrid" class="place-grid"></div>
+  </section>
+
+  <section id="bookings" class="section">
+    <h2>My bookings</h2>
+    <div id="bookingList"></div>
+    <div id="hostingWrap" hidden>
+      <h3 class="sub">Bookings on my listings</h3>
+      <div id="hostingList"></div>
+    </div>
+  </section>
+
+  <section id="list" class="section alt">
+    <h2>List your homestay, guide service or experience</h2>
+    <p class="muted">Free to list. Log in, fill this form, and your listing goes live for everyone.</p>
+    <div id="listGate" class="note" hidden>
+      <button class="btn small" id="listLogin" type="button">Log in to add a listing</button>
+    </div>
+    <form id="addForm" class="form-grid">
+      <label>Business name<input name="name" required minlength="3" maxlength="60"></label>
+      <label>Type
+        <select name="type" required>
+          <option value="homestay">Homestay</option>
+          <option value="guide">Guide</option>
+          <option value="experience">Cultural experience</option>
+        </select>
+      </label>
+      <label>Region or town<input name="region" required maxlength="40" placeholder="e.g. Badami"></label>
+      <label>Host name<input name="host" maxlength="50" placeholder="Defaults to your account name"></label>
+      <label>Price in ₹ (per night / day / person)<input name="price" type="number" min="1" required></label>
+      <label>Max guests<input name="maxGuests" type="number" min="1" max="100" value="4" required></label>
+      <label class="wide">Tags (comma separated)<input name="tags" maxlength="100" placeholder="Meals included, Kannada, Family friendly"></label>
+      <label class="wide">Description<textarea name="desc" rows="3" required minlength="10" maxlength="300"></textarea></label>
+      <p id="addError" class="error wide" role="alert"></p>
+      <button class="btn" type="submit">Add my listing</button>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Nammooru Trails &middot; Student project &middot; Demo listings are fictional.</p>
+</footer>
+
+<dialog id="authDialog" aria-labelledby="authTitle">
+  <form id="authForm">
+    <button type="button" class="close" id="closeAuth" aria-label="Close">×</button>
+    <h3 id="authTitle">Log in</h3>
+    <p id="authNote" class="muted"></p>
+    <div class="form-grid">
+      <label class="wide" id="nameWrap">Your name<input name="name" maxlength="50" autocomplete="name"></label>
+      <label class="wide">Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="wide">Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    </div>
+    <p id="authError" class="error" role="alert"></p>
+    <button class="btn" type="submit" id="authSubmit">Log in</button>
+    <p class="muted"><span id="authSwitchText"></span> <button type="button" class="linkbtn" id="authSwitch"></button></p>
+  </form>
+</dialog>
+
+<dialog id="bookDialog" aria-labelledby="bookTitle">
+  <form id="bookForm">
+    <button type="button" class="close" id="closeBook" aria-label="Close">×</button>
+    <h3 id="bookTitle"></h3>
+    <p id="bookMeta" class="muted"></p>
+    <p id="bookDesc"></p>
+    <div class="form-grid">
+      <label>Full name<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required pattern="[0-9+ \-]{8,15}" autocomplete="tel" title="8–15 digits"></label>
+      <label id="inWrap"><span id="inLabel">Check-in</span><input name="start" type="date" required></label>
+      <label id="outWrap">Check-out<input name="end" type="date"></label>
+      <label>Guests<input name="guests" type="number" min="1" value="2" required></label>
+    </div>
+    <p id="priceLine" class="price-line"></p>
+    <p id="formError" class="error" role="alert"></p>
+    <button class="btn" type="submit" id="bookSubmit">Confirm booking</button>
+  </form>
+</dialog>
+
+<dialog id="doneDialog" aria-labelledby="doneTitle">
+  <h3 id="doneTitle">Booking confirmed</h3>
+  <p id="doneText"></p>
+  <button class="btn" id="doneClose">Done</button>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
